@@ -1,0 +1,27 @@
+name = "rotina"
+main = "src/index.ts"
+compatibility_date = "2026-12-19"
+
+# Banco D1 — crie com `wrangler d1 create rotina` e cole o id abaixo.
+[[d1_databases]]
+binding = "DB"
+database_name = "rotina"
+database_id = "PREENCHER_ID_D1"
+migrations_dir = "migrations"
+
+# Agendador: uma volta de verificarVencidas() a cada minuto (fase 7).
+[triggers]
+crons = ["* * * * *"]
+
+# PWA servido pelo próprio Worker; as rotas /api, /health e /bot/* passam
+# pelo código antes dos arquivos estáticos.
+[assets]
+directory = "../web/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/health", "/bot/*"]
+
+[vars]
+# Defina BOT_USERNAME e APP_URL (https://rotina.<sua-conta>.workers.dev).
+# TELEGRAM_BOT_TOKEN e WEBHOOK_SEGREDO ficam como segredos:
+#   wrangler secret put TELEGRAM_BOT_TOKEN
+#   wrangler secret put WEBHOOK_SEGREDO

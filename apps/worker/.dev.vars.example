@@ -1,0 +1,6 @@
+# Copie para .dev.vars (fora do Git) e preencha para rodar `wrangler dev`.
+TELEGRAM_BOT_TOKEN=cole-o-token-do-botfather
+BOT_USERNAME=usuario_do_bot
+APP_URL=http://localhost:8787
+WEBHOOK_SEGREDO=segredo-qualquer
+# TELEGRAM_API_BASE=http://localhost:8081  # servidor falso em testes
